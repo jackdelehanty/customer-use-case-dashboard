@@ -1,0 +1,59 @@
+{
+  "displayName": "Opportunity Dashboard Access Log",
+  "description": "Approved access events for the customer opportunity dashboard coded web app.",
+  "fields": [
+    {
+      "fieldName": "Email",
+      "type": "STRING",
+      "displayName": "Email",
+      "isRequired": true
+    },
+    {
+      "fieldName": "EventType",
+      "type": "STRING",
+      "displayName": "Event Type",
+      "isRequired": true
+    },
+    {
+      "fieldName": "AccessedAt",
+      "type": "DATETIME_WITH_TZ",
+      "displayName": "Accessed At",
+      "isRequired": true
+    },
+    {
+      "fieldName": "AppName",
+      "type": "STRING",
+      "displayName": "App Name"
+    },
+    {
+      "fieldName": "AppVersion",
+      "type": "STRING",
+      "displayName": "App Version"
+    },
+    {
+      "fieldName": "Host",
+      "type": "STRING",
+      "displayName": "Host"
+    },
+    {
+      "fieldName": "Path",
+      "type": "STRING",
+      "displayName": "Path"
+    },
+    {
+      "fieldName": "Referrer",
+      "type": "STRING",
+      "displayName": "Referrer"
+    },
+    {
+      "fieldName": "UserAgent",
+      "type": "MULTILINE_TEXT",
+      "displayName": "User Agent"
+    },
+    {
+      "fieldName": "SessionId",
+      "type": "STRING",
+      "displayName": "Session ID"
+    }
+  ]
+}

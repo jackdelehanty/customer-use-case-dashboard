@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+:root {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #0f172a;
+  background: #f8fafc;
+  font-synthesis: none;
+  letter-spacing: 0;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: #f8fafc;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  font: inherit;
+  letter-spacing: 0;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+.app-rail {
+  width: min(calc(100% - 2rem), 1500px);
+  margin-inline: auto;
+}
+
+.module-card-summary {
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 640px) {
+  .app-rail {
+    width: min(calc(100% - 3rem), 1500px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-rail {
+    width: min(calc(100% - 4rem), 1500px);
+  }
+}
+
+.workflow-diagram {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding-left: 2.5rem;
+}
+
+.workflow-diagram::before {
+  content: "";
+  position: absolute;
+  bottom: 1rem;
+  left: 1.25rem;
+  top: 1rem;
+  width: 2px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #0284c7, #ea580c, #10b981);
+  opacity: 0.35;
+}
+
+.workflow-case-tracer {
+  position: absolute;
+  left: 1.25rem;
+  top: 1rem;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transform: translate(-50%, 0);
+  animation: workflowCaseTravelVertical 13s ease-in-out infinite;
+}
+
+.workflow-case-dot {
+  display: block;
+  height: 0.9rem;
+  width: 0.9rem;
+  border: 3px solid #ffffff;
+  border-radius: 999px;
+  background: #ea580c;
+  box-shadow:
+    0 0 0 4px rgba(234, 88, 12, 0.18),
+    0 10px 24px rgba(15, 23, 42, 0.18);
+}
+
+.workflow-case-label {
+  white-space: nowrap;
+  border: 1px solid #fed7aa;
+  border-radius: 999px;
+  background: #fff7ed;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #9a3412;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.workflow-step-card {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.workflow-step-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.1);
+}
+
+.workflow-step-icon {
+  box-shadow: 0 0 0 6px #f8fafc;
+}
+
+@keyframes workflowCaseTravelVertical {
+  0%,
+  7% {
+    top: 1.2rem;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  18% {
+    top: 14%;
+  }
+  32% {
+    top: 29%;
+  }
+  46% {
+    top: 44%;
+  }
+  60% {
+    top: 59%;
+  }
+  74% {
+    top: 74%;
+  }
+  88% {
+    top: calc(100% - 2rem);
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 2rem);
+    opacity: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .workflow-diagram {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.85rem;
+    padding-left: 0;
+    padding-top: 3.25rem;
+  }
+
+  .workflow-diagram::before {
+    bottom: auto;
+    left: 4%;
+    right: 4%;
+    top: 4.65rem;
+    width: auto;
+    height: 2px;
+    background: linear-gradient(90deg, #0284c7, #ea580c, #10b981);
+  }
+
+  .workflow-case-tracer {
+    left: 4%;
+    top: 4.2rem;
+    transform: translate(-50%, -50%);
+    animation-name: workflowCaseTravelHorizontal;
+  }
+
+  .workflow-case-label {
+    transform: translateY(-1.35rem);
+  }
+}
+
+@keyframes workflowCaseTravelHorizontal {
+  0%,
+  7% {
+    left: 4%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  18% {
+    left: 18.7%;
+  }
+  32% {
+    left: 33.3%;
+  }
+  46% {
+    left: 48%;
+  }
+  60% {
+    left: 62.7%;
+  }
+  74% {
+    left: 77.3%;
+  }
+  88% {
+    left: 96%;
+    opacity: 1;
+  }
+  100% {
+    left: 96%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workflow-case-tracer {
+    animation: none;
+    opacity: 1;
+  }
+
+  .workflow-step-card {
+    transition: none;
+  }
+}
+
+::selection {
+  background: #fed7aa;
+  color: #7c2d12;
+}
